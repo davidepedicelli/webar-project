@@ -13,7 +13,7 @@
     device-orientation-permission-ui="enabled: false" mindar-image="warmupTolerance: 1">
 
     <a-assets>
-      <a-asset-item id="avatarModelA" src="./models/characterC.glb"></a-asset-item>
+      <a-asset-item id="avatarModelA" src="./models/chiara.glb"></a-asset-item>
     </a-assets>
 
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -23,8 +23,8 @@
       <!-- Personaggio A -->
       <a-entity id="modelAWrapper" position="0 0 0">
         <!-- 👇 niente “>” alla fine e aggiungi un id per selezionarlo -->
-        <a-gltf-model id="avatarA" src="#avatarModelA" rotation="90 0 0" scale="0.4 0.4 0.4"
-          animation-mixer="clip: Walking; loop: repeat"></a-gltf-model>
+        <a-gltf-model id="avatarA" src="#avatarModelA" rotation="90 0 0" scale="0.7 0.7 0.7"
+          animation-mixer></a-gltf-model>
         <a-entity id="dialogA" position="0 0 1" rotation="90" look-at="#camera">
           <a-text id="text3D" value="" style="border: 0.2em;" color="#fff" width="1" align="center" shader="msdf"
             color="#ffffff" material="emissive: #ffffaa; emissiveIntensity: 0.8">
@@ -59,104 +59,7 @@
 ">Avanti</button>
 
 
-  <script>
-    const wrapper = document.querySelector('#modelAWrapper');
-    const avatar = document.querySelector('#avatarA');
-    const textEl = document.querySelector('#text3D');
-    const buttonsDiv = document.getElementById('cocktailButtons');
-
-    let moving = false;
-    let speed = 0.001;
-
-    function typeWriter(text, speed = 80) {
-      return new Promise(resolve => {
-        let index = 0;
-        textEl.setAttribute('value', '');
-        function step() {
-          if (index < text.length) {
-            textEl.setAttribute('value', textEl.getAttribute('value') + text[index]);
-            index++;
-            setTimeout(step, speed);
-          } else {
-            resolve();
-          }
-        }
-        step();
-      });
-    }
-
-    function moveForward() {
-      if (moving) {
-        let pos = wrapper.getAttribute('position');
-        pos.z -= speed;
-        wrapper.setAttribute('position', pos);
-        requestAnimationFrame(moveForward);
-      }
-    }
-
-    function sleep(ms) {
-      return new Promise(r => setTimeout(r, ms));
-    }
-
-    // mostra/nasconde lista cocktail
-    function showCocktails() {
-      buttonsDiv.style.display = 'flex';
-    }
-    function hideCocktails() {
-      buttonsDiv.style.display = 'none';
-    }
-
-    // sequenza animazioni UNA VOLTA
-    async function playSequence() {
-      // reset
-      wrapper.setAttribute('position', { x: 0, y: 0, z: 0 });
-      textEl.setAttribute('value', '');
-      hideCocktails();
-
-      // Step 1: Walking
-      moving = true;
-      avatar.setAttribute('animation-mixer', 'clip: Walking; loop: repeat');
-      moveForward();
-      await sleep(3000);
-
-      // Step 2: Waving
-      moving = false;
-      avatar.setAttribute('animation-mixer', 'clip: Wawing; loop: once');
-      await typeWriter("Ciaooo, benvenuto!!!", 100);
-      await sleep(1000);
-
-      // Step 3: Talking
-      avatar.setAttribute('animation-mixer', 'clip: Talking; loop: once');
-      await typeWriter("Seguimi per vedere i nostri cocktail");
-      await sleep(1000);
-
-      // Step 4: Pointing
-      avatar.setAttribute('animation-mixer', 'clip: Pointing; loop: once');
-      await typeWriter("Scegli il tuo cocktail!!", 50);
-      await sleep(1000);
-
-
-      // ora fermo e mostro i bottoni
-      showCocktails();
-
-      avatar.setAttribute('animation-mixer', 'clip: Dance; loop: repeat');
-      await sleep(1000);
-    }
-
-    // click sui bottoni cocktail
-    document.querySelectorAll('.cocktail-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const name = btn.dataset.name;
-        console.log('Hai scelto', name);
-        // nascondi lista e riparti
-        hideCocktails();
-        playSequence();
-      });
-    });
-
-    // avvio la prima volta
-    playSequence();
-  </script>
+  
 
 
 
